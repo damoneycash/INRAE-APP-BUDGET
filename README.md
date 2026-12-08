@@ -1,3 +1,5 @@
+> **This repository has moved** to [damoneycash/freelance-projects/tree/main/inrae-budget-app](https://github.com/damoneycash/freelance-projects/tree/main/inrae-budget-app) and is archived.
+
 # 📊 INRAE Budget Explorer — Freelance data automation
 
 Streamlit application built during a freelance mission for **INRAE** (French National Research Institute for Agriculture, Food and Environment, Dijon). It turns a complex internal Excel workbook of research budgets into an interactive tool that finance staff can query in a few clicks.
