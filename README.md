@@ -1,110 +1,42 @@
-# 📊 INRAE Excel Data Reader – Freelance Project
+# 📊 INRAE Budget Explorer — Freelance data automation
 
-This project was developed for INRAE (French National Research Institute for Agriculture, Food and Environment) to streamline the reading, processing, and analysis of complex internal Excel spreadsheets containing financial and analytical data.
+Streamlit application built during a freelance mission for **INRAE** (French National Research Institute for Agriculture, Food and Environment, Dijon). It turns a complex internal Excel workbook of research budgets into an interactive tool that finance staff can query in a few clicks.
 
-## 🧠 Objective
+**Stack:** Python · pandas · NumPy · openpyxl · Streamlit
 
-Automate the extraction, transformation, and querying of data from Excel files used by INRAE researchers.  
-The tool enables:
+## Problem
 
-- Identification of scientists linked to budget lines.
-- Segmentation of data by researcher.
-- Filtering and sorting by date or amount.
-- Cross-referencing budgetary entries.
-- Output via a simple interface (Streamlit or command-line).
+Budget follow-up relied on a large Excel file mixing project deadlines and analytical accounting lines. Answering simple questions ("which missions of this scientist expire soon?", "how much is committed on this analytical line?") meant manual filtering across several sheets.
 
----
+## What the app does
 
-## ⚙️ Key Features
+| Page | Purpose |
+| --- | --- |
+| **Accueil** (`presentation.py`) | Key figures and the list of missions about to expire |
+| **Par ligne analytique** (`Mission_par_Ligne_analytique.py`) | All missions attached to one analytical budget line |
+| **Par scientifique** (`Mission_par_Scientifique.py`) | All missions and amounts linked to one researcher |
+| **Table complète** (`Table_complete.py`) | The full cleaned dataset, sortable and filterable |
 
-### 🔍 Data Loading and Parsing
-- Automatic loading of `Cible.xlsx`.
-- Reads multiple sheets:
-  - Project deadline tracking.
-  - Budgetary and analytical data.
+Under the hood:
 
-### 🧑‍🔬 Scientist Identification
-- Extracts and sorts names from column `H`.
-- Filters for unique scientist identifiers.
+- Parses two sheets of the source workbook (project end dates, analytical and budget data).
+- Splits raw blocks using INRAE's internal markers (e.g. `BPP`) and turns them into structured records.
+- Normalises text statuses (`Terminé`, `PROLONGE`, …) into dates or explicit placeholders.
+- Supports filtering and sorting by date, amount, scientist or analytical line.
 
-### 🗂️ Analytical Line Management
-- Extracts unique analytical lines from column `L`.
+## Run it
 
-### 🧾 Data Processing
-- Cleans and replaces text values (`Terminé`, `PROLONGE`, etc.) with `datetime` objects or placeholders.
-- Transforms blocks of raw data into structured Python dictionaries.
+```bash
+pip install -r requirements.txt
+streamlit run app_excel.py
+```
 
-### 🔄 Querying System
-- Enables complex queries, such as:
-  - Search all entries with value "120".
-  - Sort by project end date or maximum amount.
+The app expects an Excel file following INRAE's internal layout (`Cible.xlsx`). **No real data is included in this repository.**
 
-### 💻 User Interface
-- Can be used as a CLI Python script or via a visual interface using Streamlit.
-- Allows basic interactive input for dynamic filtering.
+## Context
 
----
+Developed in 2023 as a freelance contract with the INRAE team in Dijon, France.
 
-## 🧰 Tech Stack
+## License
 
-- **Python 3**
-- `pandas`, `numpy`
-- `openpyxl`
-- `datetime`
-- `glob2`
-- `streamlit` (optional)
-
----
-
-## 🚀 How to Run
-
-1. **Install dependencies**:
-   ```bash
-   pip install pandas numpy openpyxl streamlit glob2
-Project structure:
-
-css
-Copy
-Edit
-.
-├── Cible.xlsx
-├── main.py
-└── README.md
-Run via Python CLI:
-
-bash
-Copy
-Edit
-python main.py
-Or with Streamlit (optional):
-Uncomment streamlit lines in the script, then run:
-
-bash
-Copy
-Edit
-streamlit run main.py
-📌 Example Use Case
-"Retrieve all rows with a budget value of 120, then sort them by project deadline and filter by highest monetary amount."
-
-📁 Input File Requirement
-The source file Cible.xlsx must include two main sheets:
-
-Sheet 1: Project end dates (column F)
-
-Sheet 2: Analytical and budgetary data (columns H, L, etc.)
-
-🧼 Developer Notes
-Splitting logic relies on INRAE’s internal data structure markers (e.g., "BPP").
-
-Each block is parsed and transformed into a manipulable list or dictionary.
-
-Streamlit compatibility allows for broader accessibility and testing.
-
-👤 Author
-Damien Lemoine
-Freelance developer – Data automation & tools
-Developed in collaboration with the INRAE team in Dijon, France.
-
-📄 License
-This project is proprietary and was developed under a freelance contract for INRAE.
-Distribution, reproduction, or commercial use without prior written consent is prohibited.
+Proprietary: developed under a freelance contract for INRAE. Shared for portfolio purposes only; no distribution, reproduction or commercial use without prior written consent.
